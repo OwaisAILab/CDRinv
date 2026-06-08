@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CDR Intelligence Portal — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+
+/* ── GLOBAL READABILITY ──────────────────────────────────── */
+html { font-size: 16px; }
+body { font-size: 1rem; line-height: 1.6; }
+:root{--bg:#04100a;--surface:#0a0a0a;--surface2:#0d2218;--surface3:#112b1a;--border:#222;--accent:#c9a84c;--text:#fff;--dim:#888;--muted:#333;--danger:#ff003c;--green:#00d68f;--yellow:#ffd600;--mono:'Share Tech Mono',monospace;--sans:'Barlow',sans-serif;--cond:'Barlow Condensed',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(201,168,76,.01) 2px,rgba(201,168,76,.01) 4px);pointer-events:none;z-index:9999}
+/* header */
+header{padding:18px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:100}
+header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),#fff,transparent)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:34px;height:34px;border:2px solid var(--accent);display:grid;place-items:center;position:relative}
+.logo-mark::before{content:'';position:absolute;inset:4px;background:var(--accent);opacity:.1}
+.logo-title{font-family:var(--cond);font-size:1.1rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.admin-badge{font-family:var(--mono);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;background:rgba(201,168,76,.15);color:var(--accent);border:1px solid rgba(201,168,76,.3);padding:3px 8px;margin-left:8px}
+.header-right{display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:.65rem}
+.header-right a{color:var(--dim);text-decoration:none}
+.header-right a:hover{color:var(--accent)}
+/* layout */
+main{flex:1;padding:28px 32px;max-width:1200px;width:100%;margin:0 auto}
+/* section title */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-title{font-family:var(--cond);font-size:1.1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+.count-badge{font-family:var(--mono);font-size:.65rem;background:var(--accent);color:#000;padding:2px 8px}
+/* cards grid */
+.pending-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-bottom:40px}
+.user-card{background:var(--surface2);border:1px solid var(--border);padding:20px;position:relative;transition:border-color .2s}
+.user-card:hover{border-color:rgba(201,168,76,.3)}
+.user-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--yellow)}
+.user-card.approved::before{background:var(--green)}
+.user-card.rejected::before{background:var(--danger)}
+.uc-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.uc-name{font-family:var(--cond);font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.uc-status{font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid}
+.uc-status.pending{color:var(--yellow);border-color:rgba(255,214,0,.4)}
+.uc-status.active{color:var(--green);border-color:rgba(0,214,143,.4)}
+.uc-status.rejected{color:var(--danger);border-color:rgba(255,0,60,.4)}
+.uc-field{font-family:var(--mono);font-size:.62rem;color:var(--dim);margin-bottom:5px;display:flex;gap:8px}
+.uc-field .key{color:var(--muted);min-width:80px}
+.uc-field .val{color:var(--text)}
+.sub-tag{display:inline-block;font-family:var(--mono);font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(201,168,76,.1);color:var(--accent);border:1px solid rgba(201,168,76,.3);padding:2px 6px;margin-top:4px}
+.uc-actions{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.btn-approve{flex:1;background:rgba(0,214,143,.12);color:var(--green);border:1px solid rgba(0,214,143,.3);font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;padding:9px;cursor:pointer;transition:all .2s}
+.btn-approve:hover{background:rgba(0,214,143,.2);border-color:var(--green)}
+.btn-reject{flex:1;background:rgba(255,0,60,.08);color:var(--danger);border:1px solid rgba(255,0,60,.25);font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;padding:9px;cursor:pointer;transition:all .2s}
+.btn-reject:hover{background:rgba(255,0,60,.15);border-color:var(--danger)}
+/* all users table */
+.table-wrap{background:var(--surface2);border:1px solid var(--border);overflow-x:auto;margin-bottom:32px}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.65rem}
+thead th{background:var(--surface3);text-align:left;padding:12px 16px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:11px 16px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.status-pill{display:inline-block;padding:2px 8px;border:1px solid;border-radius:0;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase}
+.pill-active{color:var(--green);border-color:rgba(0,214,143,.4)}
+.pill-pending{color:var(--yellow);border-color:rgba(255,214,0,.4)}
+.pill-rejected{color:var(--danger);border-color:rgba(255,0,60,.4)}
+.pill-expired{color:var(--dim);border-color:var(--muted)}
+.empty-state{padding:40px;text-align:center;font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+footer{text-align:center;padding:14px;font-family:var(--mono);font-size:.6rem;color:var(--muted);border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="9" r="4" stroke="#c9a84c" stroke-width="1.5"/>
+        <path d="M9 1v3M9 14v3M1 9h3M14 9h3" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div style="display:flex;align-items:center">
+        <span class="logo-title">CDR Intelligence</span>
+        <span class="admin-badge">Admin</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-right">
+    <a href="/upload">← Portal</a>
+    <a href="/auth/admin/logout">Logout</a>
+  </div>
+</header>
+
+<main>
+  <!-- PENDING APPROVALS -->
+  <div class="section-head">
+    <div class="section-title">
+      Pending Approvals
+      <span class="count-badge">{{ pending | length }}</span>
+    </div>
+  </div>
+
+  {% if pending %}
+  <div class="pending-grid">
+    {% for u in pending %}
+    <div class="user-card">
+      <div class="uc-header">
+        <div class="uc-name">{{ u.username }}</div>
+        <div class="uc-status pending">Pending</div>
+      </div>
+      <div class="uc-field"><span class="key">Email</span><span class="val">{{ u.email }}</span></div>
+      <div class="uc-field"><span class="key">Txn ID</span><span class="val">{{ u.transaction_id }}</span></div>
+      <div class="uc-field"><span class="key">Registered</span><span class="val">{{ u.created_at.strftime('%Y-%m-%d %H:%M') if u.created_at else '—' }}</span></div>
+      <div>
+        <span class="sub-tag">{{ '1 Month' if u.subscription_type.value == '1_month' else '6 Months' if u.subscription_type.value == '6_months' else '1 Year' }}</span>
+      </div>
+      <div class="uc-actions">
+        <form method="POST" action="/auth/admin/approve/{{ u.id }}" style="flex:1">
+          <button type="submit" class="btn-approve" style="width:100%">✓ Approve</button>
+        </form>
+        <form method="POST" action="/auth/admin/reject/{{ u.id }}" style="flex:1">
+          <button type="submit" class="btn-reject" style="width:100%">✗ Reject</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="table-wrap">
+    <div class="empty-state">No pending approvals</div>
+  </div>
+  {% endif %}
+
+  <!-- ALL USERS -->
+  <div class="section-head" style="margin-top:8px">
+    <div class="section-title">All Users</div>
+  </div>
+  <div class="table-wrap">
+    {% if all_users %}
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Transaction ID</th>
+          <th>Plan</th>
+          <th>Status</th>
+          <th>Sub Expires</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in all_users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.transaction_id }}</td>
+          <td> {% if u.subscription_type.value == '1_month' %}1M
+    {% elif u.subscription_type.value == '6_months' %}6M
+    {% else %}1Y
+    {% endif %}</td>
+          <td>
+            {% if u.status.value == 'active' %}
+              <span class="status-pill pill-active">Active</span>
+            {% elif u.status.value == 'pending_payment' %}
+              <span class="status-pill pill-pending">Pending</span>
+            {% elif u.status.value == 'rejected' %}
+              <span class="status-pill pill-rejected">Rejected</span>
+            {% else %}
+              <span class="status-pill pill-expired">{{ u.status.value }}</span>
+            {% endif %}
+          </td>
+          <td>{{ u.subscription_end.strftime('%Y-%m-%d') if u.subscription_end else '—' }}</td>
+          <td>{{ u.created_at.strftime('%Y-%m-%d') if u.created_at else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">No users found</div>
+    {% endif %}
+  </div>
+</main>
+
+<footer>CDR Intelligence Portal &nbsp;|&nbsp; Admin Console</footer>
+</body>
+</html>

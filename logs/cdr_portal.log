@@ -1,0 +1,246 @@
+2026-05-27 09:36:14,255 - main - INFO - File saved: uploads\8fc9477cfc723374_CDR.xlsx
+2026-05-27 09:36:14,261 - main - INFO - Processing file: CDR.xlsx
+2026-05-27 09:36:15,021 - main - INFO - Original records: 547
+2026-05-27 09:36:15,021 - core.cleaner - INFO - Starting data cleaning: 547 records
+2026-05-27 09:36:15,021 - core.cleaner - INFO - Removed 19 duplicate rows
+2026-05-27 09:36:15,021 - core.cleaner - ERROR - Error during data cleaning: Index(['source_number', 'contact_number', 'call_date', 'call_time'], dtype='object')
+Traceback (most recent call last):
+  File "G:\Saylani\cdr_intelligence_system\core\cleaner.py", line 224, in clean_cdr_data
+    df = remove_near_duplicates(df)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Saylani\cdr_intelligence_system\core\cleaner.py", line 37, in remove_near_duplicates
+    df_clean = df.drop_duplicates(subset=columns, keep='first')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 6818, in drop_duplicates
+    result = self[-self.duplicated(subset, keep=keep)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 6950, in duplicated
+    raise KeyError(Index(diff))
+KeyError: Index(['source_number', 'contact_number', 'call_date', 'call_time'], dtype='object')
+2026-05-27 09:36:15,090 - main - ERROR - Error processing file: Index(['source_number', 'contact_number', 'call_date', 'call_time'], dtype='object')
+Traceback (most recent call last):
+  File "G:\Saylani\cdr_intelligence_system\main.py", line 199, in upload_cdr
+    df = clean_cdr_data(df)
+         ^^^^^^^^^^^^^^^^^^
+  File "G:\Saylani\cdr_intelligence_system\core\cleaner.py", line 224, in clean_cdr_data
+    df = remove_near_duplicates(df)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Saylani\cdr_intelligence_system\core\cleaner.py", line 37, in remove_near_duplicates
+    df_clean = df.drop_duplicates(subset=columns, keep='first')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 6818, in drop_duplicates
+    result = self[-self.duplicated(subset, keep=keep)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 6950, in duplicated
+    raise KeyError(Index(diff))
+KeyError: Index(['source_number', 'contact_number', 'call_date', 'call_time'], dtype='object')
+2026-05-27 09:57:15,990 - main - INFO - File saved: uploads\3317a483f1d90b29_CDR.xlsx
+2026-05-27 09:57:15,990 - main - INFO - Processing file: CDR.xlsx
+2026-05-27 09:57:16,486 - main - INFO - Original records: 547
+2026-05-27 09:57:16,486 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-27 09:57:16,486 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-27 09:57:16,486 - core.cleaner_complete - ERROR - Error during data cleaning: Index(['contact_number', 'call_time', 'source_number', 'call_date'], dtype='object')
+Traceback (most recent call last):
+  File "G:\Saylani\cdr_intelligence_system\core\cleaner_complete.py", line 224, in clean_cdr_data
+    df = remove_near_duplicates(df)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Saylani\cdr_intelligence_system\core\cleaner_complete.py", line 37, in remove_near_duplicates
+    df_clean = df.drop_duplicates(subset=columns, keep='first')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 6818, in drop_duplicates
+    result = self[-self.duplicated(subset, keep=keep)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 6950, in duplicated
+    raise KeyError(Index(diff))
+KeyError: Index(['contact_number', 'call_time', 'source_number', 'call_date'], dtype='object')
+2026-05-27 09:57:16,504 - main - ERROR - Error processing file: Index(['contact_number', 'call_time', 'source_number', 'call_date'], dtype='object')
+Traceback (most recent call last):
+  File "G:\Saylani\cdr_intelligence_system\main.py", line 199, in upload_cdr
+    df = clean_cdr_data(df)
+         ^^^^^^^^^^^^^^^^^^
+  File "G:\Saylani\cdr_intelligence_system\core\cleaner_complete.py", line 224, in clean_cdr_data
+    df = remove_near_duplicates(df)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Saylani\cdr_intelligence_system\core\cleaner_complete.py", line 37, in remove_near_duplicates
+    df_clean = df.drop_duplicates(subset=columns, keep='first')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 6818, in drop_duplicates
+    result = self[-self.duplicated(subset, keep=keep)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 6950, in duplicated
+    raise KeyError(Index(diff))
+KeyError: Index(['contact_number', 'call_time', 'source_number', 'call_date'], dtype='object')
+2026-05-27 09:59:40,558 - main - INFO - File saved: uploads\b23786c30f2de6eb_CDR.xlsx
+2026-05-27 09:59:40,558 - main - INFO - Processing file: CDR.xlsx
+2026-05-27 09:59:41,055 - main - INFO - Original records: 547
+2026-05-27 09:59:41,055 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-27 09:59:41,055 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-27 09:59:41,055 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-27 09:59:41,274 - main - INFO - After cleaning: 528 records
+2026-05-27 09:59:41,323 - main - INFO - After normalization: 26 records
+2026-05-27 09:59:41,342 - core.timeline_fixed - INFO - Most contacted: Found 11 numbers
+2026-05-27 09:59:41,342 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-27 09:59:41,342 - core.timeline_fixed - INFO - Hourly activity: Analyzed 10 hours
+2026-05-27 09:59:41,342 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-27 09:59:41,357 - core.timeline_fixed - INFO - Night activity: Found 0 night-time contacts
+2026-05-27 09:59:41,357 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-27 09:59:41,357 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-27 20:45:49,200 - main - INFO - File saved: uploads\0e4c137d6026ddf5_CDR.xlsx
+2026-05-27 20:45:49,200 - main - INFO - Processing file: CDR.xlsx
+2026-05-27 20:45:49,834 - main - INFO - Original records: 547
+2026-05-27 20:45:49,834 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-27 20:45:49,834 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-27 20:45:49,834 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-27 20:45:49,863 - main - INFO - After cleaning: 528 records
+2026-05-27 20:45:49,899 - main - INFO - After normalization: 26 records
+2026-05-27 20:45:49,925 - core.timeline_fixed - INFO - Most contacted: Found 11 numbers
+2026-05-27 20:45:49,925 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-27 20:45:49,925 - core.timeline_fixed - INFO - Hourly activity: Analyzed 10 hours
+2026-05-27 20:45:49,932 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-27 20:45:49,945 - core.timeline_fixed - INFO - Night activity: Found 0 night-time contacts
+2026-05-27 20:45:49,945 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-27 20:45:49,949 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-27 20:47:37,479 - main - INFO - File saved: uploads\70c67f71c7e250df_CDR.xlsx
+2026-05-27 20:47:37,479 - main - INFO - Processing file: CDR.xlsx
+2026-05-27 20:47:37,990 - main - INFO - Original records: 547
+2026-05-27 20:47:37,990 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-27 20:47:37,990 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-27 20:47:37,990 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-27 20:47:38,019 - main - INFO - After cleaning: 528 records
+2026-05-27 20:47:38,058 - main - INFO - After normalization: 26 records
+2026-05-27 20:47:38,075 - core.timeline_fixed - INFO - Most contacted: Found 11 numbers (with night-time analysis)
+2026-05-27 20:47:38,075 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-27 20:47:38,081 - core.timeline_fixed - INFO - Hourly activity: Analyzed 10 hours
+2026-05-27 20:47:38,084 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-27 20:47:38,108 - core.timeline_fixed - INFO - Night activity: Found 0 night-time contacts
+2026-05-27 20:47:38,108 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-27 20:47:38,108 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-27 20:52:58,527 - main - INFO - File saved: uploads\fc66274cbb72c9c4_CDR.xlsx
+2026-05-27 20:52:58,533 - main - INFO - Processing file: CDR.xlsx
+2026-05-27 20:52:59,084 - main - INFO - Original records: 547
+2026-05-27 20:52:59,084 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-27 20:52:59,084 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-27 20:52:59,084 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-27 20:52:59,106 - main - INFO - After cleaning: 528 records
+2026-05-27 20:52:59,163 - main - INFO - After normalization: 26 records
+2026-05-27 20:52:59,202 - core.timeline_fixed - INFO - Most contacted: Found 11 numbers (with night-time analysis)
+2026-05-27 20:52:59,202 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-27 20:52:59,202 - core.timeline_fixed - INFO - Hourly activity: Analyzed 10 hours
+2026-05-27 20:52:59,215 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-27 20:52:59,217 - core.timeline_fixed - INFO - Night activity: Found 0 night-time contacts
+2026-05-27 20:52:59,225 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-27 20:52:59,226 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-27 21:23:35,667 - main - INFO - File saved: uploads\fe999be6fb0645db_CDR.xlsx
+2026-05-27 21:23:35,667 - main - INFO - Processing file: CDR.xlsx
+2026-05-27 21:23:35,866 - main - INFO - Original records: 547
+2026-05-27 21:23:35,866 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-27 21:23:35,866 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-27 21:23:35,866 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-27 21:23:35,885 - main - INFO - After cleaning: 528 records
+2026-05-27 21:23:35,910 - main - INFO - After normalization: 26 records
+2026-05-27 21:23:35,935 - core.timeline_fixed - INFO - Most contacted: Found 11 numbers (with night-time analysis)
+2026-05-27 21:23:35,935 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-27 21:23:35,935 - core.timeline_fixed - INFO - Hourly activity: Analyzed 10 hours
+2026-05-27 21:23:35,935 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-27 21:23:35,949 - core.timeline_fixed - INFO - Night activity: Found 0 night-time contacts
+2026-05-27 21:23:35,949 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-27 21:23:35,949 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-27 23:13:21,396 - main - INFO - File saved: uploads\1e22e4607a625b24_CDR.xlsx
+2026-05-27 23:13:21,396 - main - INFO - Processing file: CDR.xlsx
+2026-05-27 23:13:21,905 - main - INFO - Original records: 547
+2026-05-27 23:13:21,905 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-27 23:13:21,905 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-27 23:13:21,923 - main - INFO - After cleaning: 547 records
+2026-05-27 23:13:21,956 - main - INFO - After normalization: 26 records
+2026-05-27 23:13:21,979 - core.timeline_fixed - INFO - Most contacted: Found 11 numbers (with night-time analysis)
+2026-05-27 23:13:21,979 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-27 23:13:21,988 - core.timeline_fixed - INFO - Hourly activity: Analyzed 10 hours
+2026-05-27 23:13:21,989 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-27 23:13:22,006 - core.timeline_fixed - INFO - Night activity: Found 0 night-time contacts
+2026-05-27 23:13:22,006 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-27 23:13:22,009 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-27 23:15:36,447 - main - INFO - File saved: uploads\f12d0c87024f3862_CDR.xlsx
+2026-05-27 23:15:36,447 - main - INFO - Processing file: CDR.xlsx
+2026-05-27 23:15:37,039 - main - INFO - Original records: 547
+2026-05-27 23:15:37,039 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-27 23:15:37,039 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-27 23:15:37,040 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-27 23:15:37,079 - main - INFO - After cleaning: 528 records
+2026-05-27 23:15:37,108 - main - INFO - After normalization: 26 records
+2026-05-27 23:15:37,131 - core.timeline_fixed - INFO - Most contacted: Found 11 numbers (with night-time analysis)
+2026-05-27 23:15:37,140 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-27 23:15:37,142 - core.timeline_fixed - INFO - Hourly activity: Analyzed 10 hours
+2026-05-27 23:15:37,147 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-27 23:15:37,158 - core.timeline_fixed - INFO - Night activity: Found 0 night-time contacts
+2026-05-27 23:15:37,158 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-27 23:15:37,160 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-28 01:58:49,075 - main - INFO - File saved: uploads\a9ac8b53baf0ce8d_CDR.xlsx
+2026-05-28 01:58:49,075 - main - INFO - Processing file: CDR.xlsx
+2026-05-28 01:58:49,632 - main - INFO - Original records: 547
+2026-05-28 01:58:49,632 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-28 01:58:49,632 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-28 01:58:49,632 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-28 01:58:49,650 - main - INFO - After cleaning: 528 records
+2026-05-28 01:58:49,650 - core.normalizer - INFO - Starting normalization: 528 records
+2026-05-28 01:58:49,650 - core.normalizer - INFO - Available columns: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-28 01:58:49,650 - core.normalizer - INFO - Found columns: MSISDN=MSISDN, Source=CALL_ORIG_NUM, Dest=CALL_DIALED_NUM
+2026-05-28 01:58:49,650 - core.normalizer - INFO - Date=None, Time=None, Duration=None
+2026-05-28 01:58:49,685 - core.normalizer - INFO - Identified Party-A (suspect) = MSISDN
+2026-05-28 01:58:49,686 - core.normalizer - INFO - Party-B determined based on call direction (incoming/outgoing)
+2026-05-28 01:58:49,699 - core.normalizer - INFO - Removed: 469 (invalid/missing data)
+2026-05-28 01:58:49,699 - core.normalizer - INFO - Party-A (Suspect): 923450811263
+2026-05-28 01:58:49,700 - core.normalizer - INFO - Unique contacts (Party-B): 25
+2026-05-28 01:58:49,700 - main - INFO - After normalization: 59 records
+2026-05-28 01:58:49,717 - core.timeline_fixed - INFO - Most contacted: Found 13 numbers (with night-time analysis)
+2026-05-28 01:58:49,729 - core.timeline_fixed - INFO - Contact timeline: Found 0 numbers
+2026-05-28 01:58:49,742 - core.timeline_fixed - INFO - Hourly activity: Analyzed 0 hours
+2026-05-28 01:58:49,744 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-28 01:58:49,747 - core.timeline_fixed - INFO - Night activity: Found 0 night-time contacts
+2026-05-28 01:58:49,763 - core.timeline_fixed - INFO - Direction analysis: 2 directions
+2026-05-28 01:58:49,770 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-28 02:21:44,675 - main - INFO - File saved: uploads\2447eea14beecfa9_CDR.xlsx
+2026-05-28 02:21:44,676 - main - INFO - Processing file: CDR.xlsx
+2026-05-28 02:21:45,240 - main - INFO - Original records: 547
+2026-05-28 02:21:45,240 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-28 02:21:45,240 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-28 02:21:45,240 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-28 02:21:45,265 - main - INFO - After cleaning: 528 records
+2026-05-28 02:21:45,291 - main - INFO - After normalization: 33 records
+2026-05-28 02:21:45,291 - core.timeline_fixed - WARNING - Missing column: duration
+2026-05-28 02:21:45,291 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-28 02:21:45,291 - core.timeline_fixed - INFO - Hourly activity: Analyzed 11 hours
+2026-05-28 02:21:45,305 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-28 02:21:45,305 - core.timeline_fixed - WARNING - Missing column: duration
+2026-05-28 02:21:45,306 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-28 02:21:45,309 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-28 02:27:01,233 - main - INFO - File saved: uploads\8387c265d1540aba_CDR.xlsx
+2026-05-28 02:27:01,233 - main - INFO - Processing file: CDR.xlsx
+2026-05-28 02:27:01,983 - main - INFO - Original records: 547
+2026-05-28 02:27:01,983 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-28 02:27:01,983 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-28 02:27:01,983 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-28 02:27:02,022 - main - INFO - After cleaning: 528 records
+2026-05-28 02:27:02,067 - main - INFO - After normalization: 33 records
+2026-05-28 02:27:02,067 - core.timeline_fixed - WARNING - Missing column: duration
+2026-05-28 02:27:02,067 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-28 02:27:02,088 - core.timeline_fixed - INFO - Hourly activity: Analyzed 11 hours
+2026-05-28 02:27:02,090 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-28 02:27:02,090 - core.timeline_fixed - WARNING - Missing column: duration
+2026-05-28 02:27:02,090 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-28 02:27:02,096 - main - INFO - Successfully processed CDR file: CDR.xlsx
+2026-05-28 02:29:15,423 - main - INFO - File saved: uploads\7edd39a598ee76e2_CDR.xlsx
+2026-05-28 02:29:15,423 - main - INFO - Processing file: CDR.xlsx
+2026-05-28 02:29:16,072 - main - INFO - Original records: 547
+2026-05-28 02:29:16,072 - core.cleaner_complete - INFO - Starting data cleaning: 547 records
+2026-05-28 02:29:16,072 - core.cleaner_complete - INFO - Columns found: ['MSISDN', 'CALL_ORIG_NUM', 'CALL_DIALED_NUM', 'IMSI', 'IMEI', 'CALL_START_DT_TM', 'CALL_END_DT_TM', 'CALL TYPE', 'Call_Network_Volume', 'Cell_Lac_Id', 'Cell_Site_Id', 'LAT', 'LONGITUDE', 'CALL_TYPE', 'Location']
+2026-05-28 02:29:16,086 - core.cleaner_complete - INFO - Removed 19 duplicate rows
+2026-05-28 02:29:16,089 - core.cleaner_complete - INFO - Data cleaning complete: 547 to 528 records (96.5% kept, 19 removed)
+2026-05-28 02:29:16,089 - main - INFO - After cleaning: 528 records
+2026-05-28 02:29:16,118 - main - INFO - After normalization: 33 records
+2026-05-28 02:29:16,118 - core.timeline_fixed - WARNING - Missing column: duration
+2026-05-28 02:29:16,118 - core.timeline_fixed - WARNING - Missing required columns for contact_timeline
+2026-05-28 02:29:16,118 - core.timeline_fixed - INFO - Hourly activity: Analyzed 11 hours
+2026-05-28 02:29:16,131 - core.timeline_fixed - INFO - Frequent towers: Found 9 towers
+2026-05-28 02:29:16,131 - core.timeline_fixed - WARNING - Missing column: duration
+2026-05-28 02:29:16,131 - core.timeline_fixed - WARNING - Missing column: direction
+2026-05-28 02:29:16,132 - main - INFO - Successfully processed CDR file: CDR.xlsx
